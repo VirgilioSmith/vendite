@@ -903,18 +903,15 @@ html body main #vendido h2 span{font-size:clamp(24px,2.8vw,40px)}
 html body main .manifiesto p:not(#x){font-size:clamp(26px,3.6vw,52px)}
 html body main .pliegue:not(.solo) strong{font-size:clamp(22px,2.4vw,32px)}
 html body .pie-nav a,html body .pie-nav button{font-size:clamp(17px,1.5vw,21px);padding:14px 0}
-/* Botones difuminados: luz morada sin borde de cuadro */
-html body .btn.btn-primary{position:relative;isolation:isolate;overflow:visible;background:none!important;border:0;box-shadow:none;border-radius:999px;color:#fff;font-weight:600}
-html body .btn.btn-primary::before{content:"";position:absolute;inset:-2px -6px;z-index:-1;border-radius:999px;background:linear-gradient(100deg,#6a4ff0,#8a5cf5 55%,#a24fe0);filter:blur(11px);transition:inset .35s ease,filter .35s ease}
-html body .btn.btn-primary:hover::before{inset:-7px -14px;filter:blur(13px) brightness(1.12)}
-html body .btn.btn-secondary{border:0;border-radius:999px;background:radial-gradient(closest-side,rgba(150,125,255,.26),rgba(150,125,255,0));box-shadow:none}
-html body .btn.btn-secondary:hover{background:radial-gradient(closest-side,rgba(150,125,255,.42),rgba(150,125,255,0))}
-html body .sticky-cta{border-radius:999px;border:0;box-shadow:0 0 26px 6px rgba(122,86,245,.55)}
-@media(prefers-reduced-motion:reduce){html body .btn.btn-primary::before{transition:none}}
-html body main .plan-card button[data-plan]{position:relative;isolation:isolate;overflow:visible;background:none!important;border:0;border-radius:999px;color:#fff;font-weight:600}
-html body main .plan-card button[data-plan]::before{content:"";position:absolute;inset:0 4px;z-index:-1;border-radius:999px;background:linear-gradient(100deg,#6a4ff0,#8a5cf5 55%,#a24fe0);filter:blur(11px);opacity:.42;transition:opacity .3s ease}
-html body main .plan-card button[data-plan]:hover::before{opacity:1}
-html body main .plan-card.featured button[data-plan]::before{opacity:1}
+/* Solo el botón de arriba: luz morada difuminada desde la esquina derecha */
+@media(min-width:1100px){
+html body .site-header::before{content:"";position:absolute;top:0;right:0;width:min(46vw,620px);height:170px;z-index:0;pointer-events:none;background:radial-gradient(ellipse 100% 100% at 100% 0,rgba(124,92,255,.95) 0%,rgba(118,80,240,.62) 26%,rgba(104,66,214,.26) 52%,rgba(90,56,190,.07) 76%,rgba(90,56,190,0) 100%);transition:opacity .4s ease;opacity:.85}
+html body .site-header:has(.header-cta:hover)::before{opacity:1}
+html body .site-header.oculta::before{opacity:0}
+html body .site-header .header-inner{z-index:1}
+html body .site-header::after{z-index:-1}
+html body .site-header .btn.header-cta{background:none!important;border:0;box-shadow:none;padding-right:0;font-size:15px;font-weight:600;color:#fff}
+}
 </style></head>
 <body><a class="saltar" href="#valores">Saltar al contenido</a><div class="progress-bar" id="progressBar"></div>
 <header class="site-header"><div class="wrap header-inner"><a aria-label="Vendite, inicio" class="brand" href="#inicio"><span class="brand-word"><span class="brand-line">Vendite</span></span></a><nav aria-label="Navegación principal" class="header-nav"><a href="#experiencia">Experiencia</a><a href="#planes">Planes</a><a href="#vision">Nosotros</a><a href="#faq">Preguntas</a></nav><button class="btn btn-primary header-cta" id="headerHablar" type="button">Quiero vender más</button><button aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" id="menuBtn" type="button">☰</button></div><nav aria-label="Navegación móvil" class="mobile-nav" id="mobileNav"><span class="mobile-label">VENDITE</span><a href="#valores">Valores</a><a href="#experiencia">Experiencia</a><a href="#planes">Planes</a><a href="#vision">Nosotros</a><a href="#faq">Preguntas</a><div class="mobile-div"></div><span class="mobile-label">CÓMO TRABAJAMOS</span><a href="#proceso">Proceso</a><a href="#contenido">Contenido</a><a href="#resultados">Resultados</a><a href="#comparativa">Comparar</a><button class="btn btn-primary mobile-hablar" type="button">Quiero vender más ↗</button></nav></header>
