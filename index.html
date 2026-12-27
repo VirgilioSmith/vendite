@@ -899,7 +899,7 @@ html body main #vendido h2:not(#x){font-size:clamp(32px,4.4vw,62px)}
 html body main .masterclass-section h3:not(#x),html body main .plans-section .plan-card h3:not(#x){font-size:clamp(20px,2vw,28px)}
 html body main .plans-section .price strong:not(#x){font-size:clamp(32px,3vw,42px)}
 html body main .final-cta .cta-inner{gap:26px}
-html body main .escena.anima{height:160svh}
+html body main .escena.anima{height:200svh;overflow:visible}\nhtml body main .escena.anima .fijo{box-sizing:border-box}\n@media(max-height:559px){html body main .escena.anima{height:auto}html body main .escena.anima .fijo{position:relative;top:0!important;height:auto;min-height:calc(100svh - 72px)}html body main .escena.anima .sube{min-height:calc(100svh - 100px);justify-content:center;transform:none!important}html body main .escena.anima .baja{opacity:1!important;visibility:visible!important}html body main .escena.anima .msg .w{opacity:1}}
 html body main .pila .pila-escena{height:240svh}
 html body main .pila .pila-fija .values-grid{height:min(56svh,440px)!important;max-width:960px!important}
 html body main .pila .value-card h3{font-size:clamp(36px,5.6vw,76px)!important}
@@ -1257,19 +1257,22 @@ if(!calma){
 }
 })();</script>
 <script>(()=>{
-const s=document.querySelector('.escena'),fijo=s.querySelector('.fijo'),sube=s.querySelector('.sube'),baja=s.querySelector('.baja'),msg=s.querySelector('.msg');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerHeight<560)return;
+const s=document.querySelector('.escena');if(!s)return;
+const fijo=s.querySelector('.fijo'),sube=s.querySelector('.sube'),baja=s.querySelector('.baja'),msg=s.querySelector('.msg');
+if(!fijo||!sube||!baja||!msg)return;
+const calma=matchMedia('(prefers-reduced-motion: reduce)');
 msg.innerHTML=msg.textContent.trim().split(/\s+/).map(t=>'<span class="w">'+t+'</span>').join(' ');
 const w=[...msg.children],c=v=>Math.max(0,Math.min(1,v));
 s.classList.add('anima');
 const pintar=()=>{
- const top=parseFloat(getComputedStyle(fijo).top)||0;
- const p=c((top-s.getBoundingClientRect().top)/(s.offsetHeight-fijo.offsetHeight));
- const sale=c(p/.25),gap=parseFloat(getComputedStyle(fijo).rowGap)||0;
- sube.style.transform='translateY('+((baja.offsetHeight+gap)/2*(1-sale))+'px)';
- baja.style.opacity=c((p-.08)/.2);
- baja.style.visibility=p>.08?'visible':'hidden';
- const k=c((p-.2)/.6)*w.length;
+ const top=document.querySelector('.site-header')?.offsetHeight||72;
+ fijo.style.top=top+'px';
+ const p=c((top-s.getBoundingClientRect().top)/Math.max(1,s.offsetHeight-fijo.offsetHeight));
+ const gap=parseFloat(getComputedStyle(fijo).rowGap)||0;
+ sube.style.transform=calma.matches?'none':'translateY('+((baja.offsetHeight+gap)/2*(1-c(p/.32)))+'px)';
+ baja.style.opacity=calma.matches?(p>.12?1:0):c((p-.12)/.22);
+ baja.style.visibility=p>.12?'visible':'hidden';
+ const k=calma.matches?w.length:c((p-.22)/.55)*w.length;
  w.forEach((e,i)=>e.classList.toggle('on',i<k));
 };
 addEventListener('scroll',pintar,{passive:true});addEventListener('resize',pintar);pintar();
