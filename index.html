@@ -1257,12 +1257,22 @@ if(!calma){
 }
 })();</script>
 <script>(()=>{
-/* portada: todo visible al entrar; las palabras del mensaje se encienden una vez */
-const msg=document.querySelector('.escena .msg');
-if(!msg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const s=document.querySelector('.escena'),fijo=s.querySelector('.fijo'),sube=s.querySelector('.sube'),baja=s.querySelector('.baja'),msg=s.querySelector('.msg');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerHeight<560)return;
 msg.innerHTML=msg.textContent.trim().split(/\s+/).map(t=>'<span class="w">'+t+'</span>').join(' ');
-msg.closest('.escena').classList.add('entrada');
-[...msg.children].forEach((e,i)=>setTimeout(()=>e.classList.add('on'),350+i*38));
+const w=[...msg.children],c=v=>Math.max(0,Math.min(1,v));
+s.classList.add('anima');
+const pintar=()=>{
+ const top=parseFloat(getComputedStyle(fijo).top)||0;
+ const p=c((top-s.getBoundingClientRect().top)/(s.offsetHeight-fijo.offsetHeight));
+ const sale=c(p/.25),gap=parseFloat(getComputedStyle(fijo).rowGap)||0;
+ sube.style.transform='translateY('+((baja.offsetHeight+gap)/2*(1-sale))+'px)';
+ baja.style.opacity=c((p-.08)/.2);
+ baja.style.visibility=p>.08?'visible':'hidden';
+ const k=c((p-.2)/.6)*w.length;
+ w.forEach((e,i)=>e.classList.toggle('on',i<k));
+};
+addEventListener('scroll',pintar,{passive:true});addEventListener('resize',pintar);pintar();
 })();</script><script>(()=>{
 const $$=s=>[...document.querySelectorAll(s)];
 const cta=document.getElementById('stickyCta');
