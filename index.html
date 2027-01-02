@@ -1033,6 +1033,35 @@ html body .compare-table th:first-child,html body .compare-table td:first-child{
 html body .compare-table thead th{font-size:clamp(10.5px,3.1vw,13px);letter-spacing:-.045em;padding-inline:0}
 }
 @media(max-width:350px){html body .compare-table th,html body .compare-table td{hyphens:auto;overflow-wrap:break-word}html body .compare-table{font-size:12px}html body .compare-table td small{font-size:11px}}
+/* PC: misma rejilla en todas las secciones y huecos medidos */
+@media(min-width:1000px){
+html body main #vendido .wrap>.btn{align-self:start}
+html body .values-section .pila-escena{margin-top:clamp(-260px,calc((440px - 100svh)/2 + 76px),-40px)}
+html body main .sell-focus-head,html body main #enfoque .quad-head,html body main :is(#comparativa,.deep-section) .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:64px;align-items:end;width:100%;max-width:none;text-align:left;margin-inline:0}
+html body main .sell-focus-head>*,html body main #enfoque .quad-head>*{grid-column:1}
+html body main :is(.sell-focus-head,#enfoque .quad-head,#comparativa .section-head,.deep-section .section-head) :is(h2,.section-eyebrow):not(#x){text-align:left;margin-inline:0}
+html body main :is(.sell-focus-head,#enfoque .quad-head,#comparativa .section-head,.deep-section .section-head) .section-eyebrow::after{margin-left:0!important;margin-right:auto!important}
+html body main :is(.sell-focus-head,#enfoque .quad-head,#comparativa .section-head,.deep-section .section-head)>p{grid-column:2;margin:0 0 6px!important;max-width:none!important;text-align:left!important}
+html body main #enfoque :is(.quad-axes,.quadrant){width:100%;max-width:none}
+html body main #comparativa :is(.viendo,.compare-tip),html body main .deep-section .detail-note{text-align:left!important}
+html body main #comparativa .compare-table{table-layout:fixed}
+html body main #comparativa .compare-table th:first-child,html body main #comparativa .compare-table td:first-child{width:40%}
+html body main .tabs{justify-content:flex-start;padding-inline:max(24px,calc((100vw - 1200px)/2))}
+html body main .deep-section :is(.t-step,.deliver-card,.mini-cal,.content-card,.content-card .example,.content-card>div){border-radius:2px}
+html body main #calculadora .calc-intro{position:sticky;top:104px;align-self:start}
+html body main #nicheDetail .niche-detail-grid ul li::before{color:var(--accent)}
+html body #planes .audience-tab{font-size:14px!important}
+html body .header-nav a.nav-vision:not(:hover):not(.aqui){color:#c7c7cc!important}
+}
+/* la barra de pestañas sube con la cabecera: nada asoma por encima */
+html body main .tabs{transition:top .3s ease}
+html body:has(.site-header.oculta) main .tabs{top:0}
+@media(max-width:999px){
+html body main .deep-section .section-head,html body main .deep-section .section-head :is(h2,p,.section-eyebrow):not(#x){text-align:left!important;margin-inline:0!important}
+html body main .deep-section .section-eyebrow::after{margin-left:0!important;margin-right:auto!important}
+html body main .deep-section .detail-note{text-align:left!important}
+html body main .deep-section :is(.t-step,.deliver-card,.mini-cal,.content-card,.content-card>div){border-radius:2px}
+}
 </style><!-- Vendite: portada progresiva | revisión de publicación 3 -->
 </head>
 <body><a class="saltar" href="#vendido">Saltar al contenido</a><div class="progress-bar" id="progressBar"></div>
@@ -1283,6 +1312,9 @@ cmp.after(holder);holder.append(bar,...panels);
 function show(i){panels.forEach((p,j)=>{p.classList.toggle('tab-off',i!==j);p.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));tabs[j].setAttribute('aria-selected',String(i===j));});}
 function go(){holder.scrollIntoView({block:'start'});}
 show(0);
+/* al cambiar de pestaña se aterriza en el título, no a mitad del texto */
+holder.addEventListener('click',e=>{if(!e.target.closest('.tabs button'))return;
+ requestAnimationFrame(()=>{const y=holder.getBoundingClientRect().top;if(y<60)scrollTo({top:y+scrollY-72,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});});
 function open(hash){const i=ids.indexOf(hash.slice(1));if(i>-1){show(i);go();return true;}if(hash==='#comparativa'){cmp.classList.add('open');label();}return false;}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&open(a.getAttribute('href'))){e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));}});
 if(location.hash)open(location.hash);
