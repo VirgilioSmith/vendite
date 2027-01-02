@@ -1000,6 +1000,39 @@ html body #experiencia>.wrap>.pliegue.solo{grid-column:2;grid-row:1;align-self:e
 html body #experiencia .pliegue.solo .btn{width:auto;max-width:none;white-space:nowrap;margin-inline:0}
 html body #planes>.wrap>.audience-toolbar{grid-column:2;align-self:end;max-width:400px;margin-bottom:36px}
 }
+/* Móvil: una sola alineación, botones iguales, letra legible y precio en las pestañas */
+@media(max-width:760px){
+html body main .niche-section .niche-sub,html body main #nicheDetail .niche-detail-top~p,html body main #nicheDetail>p{font-size:17px!important;line-height:1.5!important}
+html body main #nicheDetail .niche-detail-grid ul li::before{color:var(--accent)}
+html body main #experiencia .section-head h2:not(#x):not(#y){font-size:clamp(23px,6.8vw,30px)}
+html body main #vendido .btn,html body main #experiencia .pliegue.solo,html body main #experiencia .pliegue.solo .btn,html body main #faq .btn{width:100%!important;max-width:none!important;justify-content:center;margin-inline:0!important}
+html body main .sell-focus-head,html body main #comparativa .section-head,html body main #comparativa .wrap>*,html body main #enfoque .quad-head{text-align:left!important}
+html body main .sell-focus-head :is(h2,p),html body main #comparativa .section-head :is(h2,p),html body main #enfoque .quad-head :is(h2,p){text-align:left!important;margin-inline:0!important}
+html body main :is(.sell-focus-head,#comparativa,#enfoque) .section-eyebrow{text-align:left!important}
+html body main :is(.sell-focus-head,#comparativa,#enfoque) .section-eyebrow::after{margin-left:0!important;margin-right:auto!important}
+html body main .sell-focus-card{padding:22px 20px!important}
+html body #planes .audience-toolbar{gap:12px;margin-bottom:20px}
+html body #planes .audience-tab{font-size:15px!important}
+html body #planes .moneda{margin:2px 0 0;flex-wrap:nowrap;gap:12px}
+html body #planes .moneda div{flex:none}
+html body #planes .moneda button{min-width:54px}
+html body #planes .moneda small{line-height:1.35}
+html body #planes .ruta button span{display:block;font-size:13px;font-weight:400}
+html body #planes .ruta button strong{display:block;font-size:17px;letter-spacing:-.02em;margin-top:2px}
+html body #planes .plan-card .plan-desc{font-size:14px;line-height:1.4;margin:4px 0 0}
+html body #planes .plan-card .service-block h4{font-size:14px;margin:0 0 8px}
+html body #planes .plan-card .service-block.limits{padding:12px}
+html body #planes .plan-card .service-list li,html body #planes .plan-card li{font-size:14.5px!important;line-height:1.42!important}
+html body #planes .plan-card .limits li{font-size:14px!important}
+html body #planes .plan-card .service-block ul{gap:8px;row-gap:8px}
+}
+@media(max-width:560px){
+html body .compare-table{font-size:12.5px}
+html body .compare-table th,html body .compare-table td{hyphens:manual;overflow-wrap:normal;padding-inline:2px}
+html body .compare-table th:first-child,html body .compare-table td:first-child{width:37%;padding-right:6px}
+html body .compare-table thead th{font-size:clamp(10.5px,3.1vw,13px);letter-spacing:-.045em;padding-inline:0}
+}
+@media(max-width:350px){html body .compare-table th,html body .compare-table td{hyphens:auto;overflow-wrap:break-word}html body .compare-table{font-size:12px}html body .compare-table td small{font-size:11px}}
 </style><!-- Vendite: portada progresiva | revisión de publicación 3 -->
 </head>
 <body><a class="saltar" href="#vendido">Saltar al contenido</a><div class="progress-bar" id="progressBar"></div>
@@ -1407,7 +1440,10 @@ fichas.forEach(f=>{
   abierta=abierta===f?null:f;
   detalle.hidden=!abierta;
   fichas.forEach(x=>{x.setAttribute('aria-expanded',String(x===abierta));if(!abierta)x.classList.remove('active');});
-  if(abierta&&detalle.getBoundingClientRect().top>innerHeight*.75)detalle.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(abierta)setTimeout(()=>{/* el título del detalle queda siempre a la vista */
+   const t=matchMedia('(max-width:760px)').matches?abierta:detalle,y=t.getBoundingClientRect().top;
+   if(y<80||y>innerHeight*.5)scrollBy({top:y-88,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  },80);
  });
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}});
 });
@@ -1508,8 +1544,7 @@ if(!lista||!detalle)return;
 const filas=[...lista.querySelectorAll('.niche-tile')];
 const nota=[...document.querySelectorAll('.niche-section p,.niche-section small,.niche-section div')].find(e=>!e.children.length&&e.textContent.includes('Ilustraciones de sectores'));
 if(nota)nota.remove();
-const colocar=()=>{const f=filas.find(t=>t.getAttribute('aria-expanded')==='true');if(!f||f.nextElementSibling===detalle)return;f.after(detalle);
- requestAnimationFrame(()=>{const y=f.getBoundingClientRect().top;if(y<80||y>innerHeight*.5)scrollBy({top:y-88,behavior:'smooth'});});};
+const colocar=()=>{const f=filas.find(t=>t.getAttribute('aria-expanded')==='true');if(!f||f.nextElementSibling===detalle)return;f.after(detalle);};
 new MutationObserver(colocar).observe(lista,{subtree:true,attributes:true,attributeFilter:['aria-expanded']});
 })();</script><script>(()=>{const b=document.getElementById("stickyCta");if(!b)return;let y=scrollY;addEventListener("scroll",()=>{const d=scrollY-y;if(Math.abs(d)<8)return;b.classList.toggle("baja",d>0);y=scrollY;},{passive:true});})();</script>
 <script>(()=>{
@@ -1588,7 +1623,8 @@ let marca;
 const pinta=()=>{const g=activa();if(!g)return;const cards=[...g.children];
  if(!movil.matches){grids.forEach(x=>{x.style.height='';[...x.children].forEach(c=>{c.style.removeProperty('--d');c.inert=false;});});return;}
  const w=cards[0].offsetWidth+14;if(w<=14)return;
- if(marca!==g){marca=g;nav.innerHTML='';cards.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent='Plan 0'+(i+1);b.onclick=()=>ir(activa(),i);nav.append(b);});}
+ if(marca!==g){marca=g;nav.innerHTML='';cards.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>Plan 0'+(i+1)+'</span> <strong></strong>';b.onclick=()=>ir(activa(),i);nav.append(b);});}
+ [...nav.children].forEach((b,i)=>{const q=cards[i].querySelector('.price'),t=q.querySelector('.currency').textContent+q.querySelector('strong').textContent,e=b.querySelector('strong');if(e.textContent!==t)e.textContent=t;});
  const pos=g.scrollLeft/w,act=Math.max(0,Math.min(cards.length-1,Math.round(pos)));
  cards.forEach((c,i)=>{c.style.setProperty('--d',Math.min(1,Math.abs(i-pos)).toFixed(3));c.inert=i!==act;});
  [...nav.children].forEach((b,i)=>{b.style.setProperty('--f',Math.max(0,Math.min(1,pos-i+1)).toFixed(3));i===act?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');});
@@ -1597,6 +1633,8 @@ const ro=new ResizeObserver(()=>requestAnimationFrame(pinta));
 grids.forEach(g=>{g.addEventListener('scroll',()=>requestAnimationFrame(pinta),{passive:true});[...g.children].forEach(c=>ro.observe(c));});
 const mo=new MutationObserver(()=>{grids.forEach(g=>g.scrollLeft=0);requestAnimationFrame(pinta);});
 grids.forEach(g=>mo.observe(g,{attributes:true,attributeFilter:['hidden']}));
+const mp=new MutationObserver(()=>requestAnimationFrame(pinta));
+grids.forEach(g=>g.querySelectorAll('.price').forEach(x=>mp.observe(x,{childList:true,subtree:true})));
 movil.addEventListener('change',pinta);
 pinta();
 })();</script><script>(()=>{
